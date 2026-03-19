@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OUTLAW | VIJAYARAM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    @font-face { font-family: 'chinese'; src: url('chinese.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+    :root { --primary: #ffffff; --accent: #d4af37; --accent-glow: rgba(212, 175, 55, 0.5); }
+    body { background-color: #000; color: var(--primary); overflow-x: hidden; line-height: 1.6; font-family: 'Poppins', sans-serif; }
+    .bg-image { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-image: url("rename.jpg"); background-size: cover; background-position: center; z-index: -2; animation: slowZoom 30s infinite alternate; filter: brightness(0.4) contrast(1.1) saturate(0.9); }
+    .bg-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: radial-gradient(circle at center, transparent 30%, #000 100%); z-index: -1; }
+    @keyframes slowZoom { 0% { transform: scale(1); } 100% { transform: scale(1.15); } }
+    .cinematic-font { font-family: 'chinese', sans-serif; text-transform: capitalize; }
+    .accent-text { color: var(--accent); text-shadow: 0 0 20px var(--accent-glow); }
+    
+    .nav-container { display: flex; justify-content: center; gap: 35px; padding: 25px; position: absolute; width: 100%; top: 0; z-index: 100; background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 100%); flex-wrap: wrap; }
+    .nav-link { font-size: 28px; color: #fff; text-decoration: none; position: relative; cursor: pointer; transition: all 0.3s ease; opacity: 0.85; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
+    .nav-link:hover { opacity: 1; color: var(--accent); transform: translateY(-2px); }
+    
+    section { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 100px 20px; max-width: 1400px; margin: 0 auto; text-align: center; position: relative; }
+    
+    .profile-img { width: 300px; height: 300px; border-radius: 50%; object-fit: cover; border: 4px solid var(--accent); box-shadow: 0 0 50px var(--accent-glow); margin-bottom: 30px; }
+    .hero-title { font-size: clamp(60px, 12vw, 150px); margin-bottom: 20px; line-height: 1; text-shadow: 0 0 30px rgba(255, 255, 255, 0.3), 5px 5px 15px rgba(0,0,0,0.9); }
+    
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 35px; width: 100%; margin-top: 60px; }
+    .glass-card { background: rgba(10, 10, 10, 0.5); border: 1px solid rgba(255,255,255,0.05); backdrop-filter: blur(15px); padding: 40px; border-radius: 20px; transition: all 0.5s ease; box-shadow: 0 20px 40px rgba(0,0,0,0.4); text-align: left; }
+    .glass-card:hover { transform: translateY(-10px); border-color: rgba(212, 175, 55, 0.3); box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 30px rgba(212, 175, 55, 0.15); }
+    .glass-card h2 { font-size: 45px; color: var(--accent); margin-bottom: 20px; text-shadow: 2px 2px 8px rgba(0,0,0,0.8); }
+    .glass-card p, .glass-card li { font-size: 22px; margin-bottom: 10px; opacity: 0.9; list-style-position: inside; }
+    
+    footer { text-align: center; padding: 40px 20px; background: rgba(0,0,0,0.8); font-size: 16px; opacity: 0.7; border-top: 1px solid rgba(255,255,255,0.05); }
+    #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  
+  <script type="text/babel">
+    const navLinks = [
+      { name: "Home", href: "outlaw1.htm" },
+      { name: "Shanjay", href: "shanjay.htm" },
+      { name: "Yogesh", href: "yogesh.htm" },
+      { name: "Rethinavel", href: "rethi.htm" },
+      { name: "Santhosh", href: "santhosh.htm" }
+    ];
+
+    const InfoCard = ({ title, children, index }) => {
+      const cardRef = React.useRef(null);
+      const [isVisible, setIsVisible] = React.useState(false);
+      const [mousePos, setMousePos] = React.useState({ x: 0, y: 0 });
+
+      React.useEffect(() => {
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) {
+              setTimeout(() => setIsVisible(true), index * 150);
+            }
+          },
+          { threshold: 0.1 }
+        );
+        if (cardRef.current) observer.observe(cardRef.current);
+        return () => observer.disconnect();
+      }, [index]);
+
+      const handleMouseMove = (e) => {
+        if(!cardRef.current) return;
+        const rect = cardRef.current.getBoundingClientRect();
+        setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+      };
+
+      return (
+        <div 
+          ref={cardRef}
+          className="glass-card"
+          onMouseMove={handleMouseMove}
+          style={{
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'translateY(0)' : 'translateY(60px)',
+            transition: 'opacity 0.8s ease-out, transform 0.8s ease-out',
+            background: `radial-gradient(600px circle at ${mousePos.x}px ${mousePos.y}px, rgba(255,255,255,0.06), transparent 40%) rgba(10, 10, 10, 0.5)`
+          }}
+        >
+          <h2 className="cinematic-font">{title}</h2>
+          {children}
+        </div>
+      );
+    };
+
+    const App = () => {
+      React.useEffect(() => {
+        if (window.particlesJS) {
+          window.particlesJS("particles-js", {
+            particles: { number: { value: 50 }, color: { value: "#ffffff" }, shape: { type: "circle" }, opacity: { value: 0.3, random: true }, size: { value: 3, random: true }, line_linked: { enable: false }, move: { enable: true, speed: 0.5, direction: "top", random: true, out_mode: "out" } },
+            interactivity: { detect_on: "canvas", events: { onhover: { enable: true, mode: "bubble" } }, modes: { bubble: { distance: 200, size: 6, opacity: 0.8 } } }
+          });
+        }
+      }, []);
+
+      return (
+        <React.Fragment>
+          <div className="bg-image"></div>
+          <div className="bg-overlay"></div>
+          <div id="particles-js"></div>
+
+          <nav className="nav-container">
+            {navLinks.map((link, i) => <a key={i} href={link.href} className="nav-link cinematic-font">{link.name}</a>)}
+          </nav>
+
+          <section>
+            <img src="v.jpeg" className="profile-img" alt="Vijayaram Profile" />
+            <h1 className="cinematic-font hero-title">Vijayaram J</h1>
+            <h2 className="cinematic-font accent-text" style={{fontSize: '50px', letterSpacing: '5px'}}>Outlaw Member</h2>
+          </section>
+
+          <section style={{minHeight: 'auto', paddingBottom: '100px'}}>
+            <div className="info-grid">
+              
+              <InfoCard title="Personal Details" index={0}>
+                <p><b>DOB:</b> 22.10.2006</p>
+                <p><b>Age:</b> 19</p>
+                <p><b>Phone:</b> +91 9025573066</p>
+              </InfoCard>
+
+              <InfoCard title="Skills" index={1}>
+                <ul>
+                  <li>Riding bikes and cars</li>
+                  <li>Coding</li>
+                  <li>Gaming</li>
+                  <li>Game Tester</li>
+                </ul>
+              </InfoCard>
+
+              <InfoCard title="Hobbies" index={2}>
+                <ul>
+                  <li>Coding</li>
+                  <li>Watching Anime</li>
+                  <li>Gaming</li>
+                </ul>
+              </InfoCard>
+
+            </div>
+          </section>
+
+          <footer>
+            <p className="cinematic-font">© {new Date().getFullYear()} My Profile Page. All Rights Reserved.</p>
+          </footer>
+        </React.Fragment>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
